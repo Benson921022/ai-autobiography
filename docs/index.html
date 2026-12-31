@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 自傳修飾小幫手</title>
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:#f0f4f8;
+    font-family:Arial,"Microsoft JhengHei",sans-serif;
+    color:#1e293b;
+}
+main{
+    max-width:850px;
+    margin:40px auto;
+    padding:32px;
+    background:white;
+    border-radius:16px;
+    box-shadow:0 8px 30px #00000012;
+}
+h1{color:#2563eb}
+label{font-weight:bold;display:block;margin:20px 0 8px}
+textarea,select{
+    width:100%;
+    padding:12px;
+    border:1px solid #cbd5e1;
+    border-radius:8px;
+    font-size:16px;
+}
+button{
+    width:100%;
+    padding:14px;
+    margin-top:20px;
+    background:#2563eb;
+    color:white;
+    border:0;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+.result{
+    background:#f1f5f9;
+    padding:16px;
+    border-radius:8px;
+    white-space:pre-wrap;
+}
+.note{color:#64748b;line-height:1.6}
+@media(max-width:600px){
+    main{margin:12px;padding:20px}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>AI 自傳修飾小幫手</h1>
+<p class="note">靜態展示版：提供本機文字處理示範，
+不呼叫 Groq AI。完整 AI 功能請執行 Gradio 版本。</p>
+
+<label for="original">自傳或申請動機（50–800 字）</label>
+<textarea id="original" rows="7"></textarea>
+
+<label for="tone">選擇語氣</label>
+<select id="tone">
+<option>正式</option>
+<option>親切</option>
+<option>簡潔</option>
+<option>熱情</option>
+<option>謙虛</option>
+<option>自信</option>
+</select>
+
+<button onclick="rewrite()">開始展示改寫</button>
+
+<h2>處理訊息</h2>
+<p class="result" id="status" role="status"></p>
+
+<h2>改寫示範</h2>
+<p class="result" id="result"></p>
+
+<h2>修改建議</h2>
+<p class="result" id="suggestions"></p>
+
+<p><a href="https://github.com/Benson921022/ai-autobiography">
+查看 GitHub 專案原始碼</a></p>
+</main>
+
+<script>
+function rewrite(){
+    const text=document.getElementById("original").value.trim();
+    const tone=document.getElementById("tone").value;
+    const n=Array.from(text.replace(/\s/g,"")).length;
+    const status=document.getElementById("status");
+    const result=document.getElementById("result");
+    const suggestions=document.getElementById("suggestions");
+
+    result.textContent="";
+    suggestions.textContent="";
+
+    if(n===0){
+        status.textContent="請先貼上自傳內容。";
+        return;
+    }
+    if(n<50){
+        status.textContent="內容太短，請至少寫 50 字。";
+        return;
+    }
+    if(n>800){
+        status.textContent="內容太長，請在 800 字以內。";
+        return;
+    }
+
+    const openings={
+        "正式":"以下為我的自我介紹。",
+        "親切":"您好，很高興介紹自己。",
+        "簡潔":"自我介紹：",
+        "熱情":"很高興有機會分享我的經歷。",
+        "謙虛":"以下是我的經歷與學習心得。",
+        "自信":"以下介紹我的經歷與個人能力。"
+    };
+
+    const output=openings[tone]+"\n"+text;
+    let length=Array.from(output.replace(/\s/g,"")).length;
+    status.textContent="展示完成，共 "+length+" 字。送出前請再自己讀一遍。";
+    result.textContent=output;
+    suggestions.textContent=
+        "1. 補充具體學習成果與實際經歷。\n"+
+        "2. 適度調整段落及語句，使內容通順。\n"+
+        "3. 檢查內容是否符合申請目標。";
+}
+</script>
+</body>
+</html>
