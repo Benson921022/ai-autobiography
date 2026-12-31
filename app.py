@@ -16,6 +16,7 @@ def on_rewrite(original, tone):
 def build_app():
     with gr.Blocks(title="AI 自傳修飾小幫手") as demo:
         gr.Markdown("# AI 自傳修飾小幫手")
+        gr.Markdown("請輸入50至800字的自傳，選擇語氣後點擊開始改寫。")
         original = gr.Textbox(label="自傳或申請動機", lines=8)
         tone = gr.Dropdown(choices=TONES, value=TONES[0], label="語氣")
         submit = gr.Button("開始改寫", variant="primary")
