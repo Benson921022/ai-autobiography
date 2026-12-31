@@ -19,6 +19,7 @@ class GroqAI:
             "回覆格式：先寫「改寫：」再接改寫全文（可以分段）。\n"
             "全文寫完後，請提供三條修改建議，每一條獨立一行，"
             "以「建議：」開頭。不要加入其他格式標題。\n"
+            "不要捏造原文沒有的經歷。\n"
             f"原文：\n{original}"
         )
         response = client.chat.completions.create(
